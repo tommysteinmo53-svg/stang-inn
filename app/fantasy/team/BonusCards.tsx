@@ -10,7 +10,7 @@ type BoosterRow={booster_type:BoosterType;activation_id:string|null;activation_s
 type Round={id:string;round_no:number;deadline_at:string};
 type EventWeek={round_id:string;round_no:number;event_type:string};
 const SEASON="2026/27";
-const META:Record<BoosterType,{icon:SIIconName;title:string;short:string;detail:string}>={captain_boost:{icon:"captain",title:"Kapteinsboost",short:"Kapteinen får ×2,5",detail:"Kapteinen får ×2,5 i stedet for ×2. Gjelder alle kampene hans i fantasy-runden."},line_boost:{icon:"booster",title:"Rekkeboost",short:"Rekke 2 teller 100 %",detail:"Rekke 2 teller 100 % denne runden i stedet for 50 %. Kaptein og visekaptein fungerer normalt."},transfer_boost:{icon:"transfer",title:"Bytteboost",short:"Opptil 4 spillerbytter",detail:"Gjør opptil 4 spillerbytter denne runden i stedet for 3. Byttene er permanente. For vanlige brukere låses kortet når bytte nummer 4 gjennomføres."}};
+const META:Record<BoosterType,{icon:SIIconName;title:string;short:string;detail:string}>={captain_boost:{icon:"captain",title:"Kapteinsboost",short:"Kapteinen får ×2,5",detail:"Kapteinen får ×2,5 i stedet for ×2. Gjelder alle kampene hans i fantasy-runden."},line_boost:{icon:"booster",title:"Rekkeboost",short:"Rekke 2 teller 100 %",detail:"Rekke 2 teller 100 % denne runden i stedet for 50 %. Kaptein og visekaptein fungerer normalt."},transfer_boost:{icon:"transfer",title:"Bytteboost",short:"Opptil 4 spillerbytter",detail:"Gjør opptil 4 spillerbytter denne runden i stedet for 3. Byttene er permanente. Kortet låses når bytte nummer 4 gjennomføres."}};
 const order:BoosterType[]=["captain_boost","line_boost","transfer_boost"];
 
 export default function BonusCards(){
