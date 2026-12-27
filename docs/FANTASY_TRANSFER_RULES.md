@@ -4,11 +4,11 @@ Status: låst for MP-04.5/MP-04.6 og MP-03.7.
 
 ## Ordinære fantasy-runder
 
-- Hvert lag kan gjøre **maks 2 permanente spillerbytter per ordinær fantasy-runde**.
+- Hvert lag kan gjøre **maks 3 permanente spillerbytter per ordinær fantasy-runde fra runde 26**, også admin.
 - Ubrukte bytter **spares ikke** til senere runder.
 - Det finnes **ingen ekstra bytter mot poengtrekk**.
 - **Bytteboost** øker grensen til **4 bytter** i den valgte ordinære runden.
-- Bytteboost låses irreversibelt idet lagret transferbruk passerer 2, altså når bytte nummer 3 gjennomføres.
+- Bytteboost låses irreversibelt idet lagret transferbruk passerer 3, altså når bytte nummer 4 gjennomføres.
 - Permanente transfers er sperret i **Rik Onkel**- og **Fattig Onkel**-runder. Eventlag er separate midlertidige lag og skal aldri skrive til ordinær transferhistorikk.
 
 ## Når teller et bytte?
@@ -34,7 +34,7 @@ Ved deadline er rundens snapshot historisk fasit. Senere transfers skal aldri en
 
 ## Budsjett og faste spillerpriser
 
-Ordinært lag har 110m budsjett.
+Ordinært lag har 120m budsjett fra runde 26 (tidligere 110m).
 
 For **2026/27 er spillerprisene faste gjennom hele sesongen**. Det skal ikke forekomme automatiske markedsprisendringer eller manuelle reprisinger etter sesongstart. Den autoritative prisen er spillerens rad i `fantasy_player_season_prices` for `2026/27`.
 
@@ -65,4 +65,4 @@ Ved flere samtidige bytter presenteres historikken som en batch (`UT: A, B` / `I
 
 UI kan forhåndsvise hvor mange bytter en endring vil bruke, men transfergrenser, budsjett, posisjoner, klubbgrense, deadline, snapshot-gate, Bytteboost, Event Week-sperre og låste sesongpriser skal alltid håndheves server-side.
 
-Fra 19. september 2026 har admin 4 permanente bytter per ordinær fantasy-runde. Rollen hentes fra `players.admin`. Brukte bytter teller fortsatt; Bytteboost gir ikke flere enn 4 og forbrukes ikke av adminens ordinære kvote. Budsjettet er 110m for alle eksisterende og nye ordinære lag. Eventbudsjetter og låste spillerpriser er uendret.
+Admin hadde tidligere en særkvote, men fra runde 26 har alle lag samme ordinære kvote på 3 og samme Bytteboost-grense på 4. Budsjettet er 120m for alle eksisterende og nye ordinære lag. Eventbudsjetter og låste spillerpriser er uendret.

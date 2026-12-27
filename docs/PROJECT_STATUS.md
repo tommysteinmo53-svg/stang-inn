@@ -50,7 +50,7 @@ Sist kontrollert mot GitHub `main`: 2026-08-26
 
 ## Fantasy – implementert kjerne
 
-- Persistente brukerlag, 100m budsjett, posisjons-/klubbregler, rekke 1/2, C/VC og responsive lagbyggerflater.
+- Persistente brukerlag, 120m budsjett for alle ordinære lag fra runde 26 i 2026/27, posisjons-/klubbregler, rekke 1/2, C/VC og responsive lagbyggerflater.
 - MP-04.5/04.6 transferkjernen er ferdigstilt og behavioralt verifisert: maks 2 permanente bytter per ordinær runde ved lansering, økt til 3 for alle lag (inkludert admin) fra runde 26 i 2026/27; ingen bank eller poengtrekk, Bytteboost opptil 4, Event Week-sperre og permanent transferledger.
 - MP-04.7 viser autoritative gameweek-motstandere med H/B og 0/1/flere kamper direkte i lagbyggeren.
 - **MP-04.8 obligatorisk Fantasy-lagnavn er ferdigstilt og produksjonsverifisert 2026-08-24.** Nye lag kan ikke lagres med tomt/whitespace-navn eller placeholder; servervalidator, triggergate og authenticated-only rename-RPC er på plass. Navneendring teller ikke som transfer.

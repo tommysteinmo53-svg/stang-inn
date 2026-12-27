@@ -10,11 +10,11 @@ Hvert fantasy-lag har én av hver personlig booster per sesong:
 
 1. **Kapteinsboost** – kapteinen får ×2,5 i stedet for ordinær ×2 i valgt ordinær fantasy-runde.
 2. **Rekkeboost** – rekke 2 teller 100 % i stedet for ordinær 50 % i valgt ordinær fantasy-runde.
-3. **Bytteboost** – laget kan gjøre opptil 4 permanente spillerbytter foran valgt ordinær fantasy-runde i stedet for normalt 2.
+3. **Bytteboost** – laget kan gjøre opptil 4 permanente spillerbytter foran valgt ordinær fantasy-runde i stedet for normalt 3 fra runde 26.
 
 Maks ett personlig boosterkort kan brukes i samme fantasy-runde. Et brukt kort kommer ikke tilbake. Boostere må velges før rundens autoritative deadline og kan ikke kombineres med en felles Event Week.
 
-Bytteboost kan trekkes tilbake så lenge laget ikke har brukt mer enn den ordinære grensen på 2 transfers. Når transfer nummer 3 gjennomføres, er boosteren forpliktet til runden.
+Bytteboost kan trekkes tilbake så lenge laget ikke har brukt mer enn den ordinære grensen på 3 transfers fra runde 26. Når transfer nummer 4 gjennomføres, er boosteren forpliktet til runden.
 
 ## Felles Event Weeks 2026/27
 

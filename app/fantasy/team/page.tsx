@@ -12,13 +12,13 @@ import "./team-launch.css";
 
 type Pos="C"|"W"|"D"|"G";
 type Player={id:string;name:string;team:string;position:Pos;price:number;active:boolean;on_current_roster:boolean;available_for_purchase:boolean;purchasable:boolean};
-type Rules={max_players_per_club:number;captain_multiplier:number;vice_captain_enabled:boolean};
+type Rules={max_players_per_club:number;captain_multiplier:number;vice_captain_enabled:boolean;budget:number};
 type TransferStatus={effective_round_no:number;deadline_at:string;max_transfers_per_round:number;transfers_used:number;transfers_remaining:number;team_cost:number};
 type Round={id:string;round_no:number;deadline_at:string};
 type Game={game_id:string;fantasy_round_id:string;fantasy_round_no:number;starts_at:string|null;home_team:string;away_team:string};
 type Fixture={opponent:string;venue:"H"|"B";starts_at:string|null};
 
-const SEASON="2026/27",BUDGET=110;
+const SEASON="2026/27",DEFAULT_BUDGET=120;
 const PLACEHOLDER_NAMES=new Set(["mitt lag","my team","lag"]);
 const group=(p:Player)=>p.position==="D"?"D":p.position==="G"?"G":"F";
 const lineupOrder=(a:Player,b:Player)=>({G:0,D:1,F:2}[group(a)]-({G:0,D:1,F:2}[group(b)]));
@@ -50,7 +50,7 @@ export default function FantasyTeamPage(){
  const[players,setPlayers]=useState<Player[]>([]),[selected,setSelected]=useState<string[]>([]),[initialRoster,setInitialRoster]=useState<string[]>([]),[line1,setLine1]=useState<string[]>([]);
  const[teamName,setTeamName]=useState(""),[savedTeamName,setSavedTeamName]=useState(""),[nameNeedsCompletion,setNameNeedsCompletion]=useState(false);
  const[msg,setMsg]=useState("Laster spillerpool …"),[busy,setBusy]=useState(false),[nameBusy,setNameBusy]=useState(false),[filter,setFilter]=useState<"ALL"|"F"|Pos>("ALL"),[clubFilter,setClubFilter]=useState("ALL"),[q,setQ]=useState("");
- const[rules,setRules]=useState<Rules>({max_players_per_club:3,captain_multiplier:2,vice_captain_enabled:true});
+ const[rules,setRules]=useState<Rules>({max_players_per_club:3,captain_multiplier:2,vice_captain_enabled:true,budget:DEFAULT_BUDGET});
  const[captain,setCaptain]=useState<string|null>(null),[viceCaptain,setViceCaptain]=useState<string|null>(null),[teamId,setTeamId]=useState<string|null>(null);
  const[seasonStarted,setSeasonStarted]=useState(false),[transferStatus,setTransferStatus]=useState<TransferStatus|null>(null),[rounds,setRounds]=useState<Round[]>([]),[roundGames,setRoundGames]=useState<Game[]>([]);
 
@@ -60,7 +60,7 @@ export default function FantasyTeamPage(){
   const[{data:p,error},{data:prices,error:pe},{data:r},{data:roundRows,error:re},{data:schedule,error:se}]=await Promise.all([
    s.from("fantasy_players").select("id,name,team,position,active,on_current_roster,available_for_purchase").in("position",["C","W","D","G"]).order("name"),
    s.from("fantasy_player_season_prices").select("player_id,price").eq("season",SEASON),
-   s.from("fantasy_season_rules").select("max_players_per_club,captain_multiplier,vice_captain_enabled").eq("season",SEASON).maybeSingle(),
+   s.from("fantasy_season_rules").select("max_players_per_club,captain_multiplier,vice_captain_enabled,budget").eq("season",SEASON).maybeSingle(),
    s.from("fantasy_rounds").select("id,round_no,deadline_at").eq("season",SEASON).lt("round_no",9000).order("deadline_at",{ascending:true}),
    s.rpc("get_fantasy_round_schedule_v1",{p_season:SEASON})
   ]);
@@ -69,7 +69,7 @@ export default function FantasyTeamPage(){
   const pool=(p||[]).filter((x:any)=>priceMap.has(x.id)).map((x:any)=>({...x,price:priceMap.get(x.id)!,active:Boolean(x.active),on_current_roster:Boolean(x.on_current_roster),available_for_purchase:Boolean(x.available_for_purchase),purchasable:Boolean(x.active&&x.on_current_roster&&x.available_for_purchase)}))as Player[];
   const loadedRounds=((roundRows||[])as any[]).map(x=>({id:String(x.id),round_no:Number(x.round_no),deadline_at:String(x.deadline_at)}))as Round[];
   setPlayers(pool);setRounds(loadedRounds);setRoundGames(((schedule||[])as any[]).map(x=>({...x,fantasy_round_no:Number(x.fantasy_round_no)}))as Game[]);
-  if(r)setRules({max_players_per_club:Number(r.max_players_per_club),captain_multiplier:Number(r.captain_multiplier),vice_captain_enabled:Boolean(r.vice_captain_enabled)});
+  if(r)setRules({max_players_per_club:Number(r.max_players_per_club),captain_multiplier:Number(r.captain_multiplier),vice_captain_enabled:Boolean(r.vice_captain_enabled),budget:Number(r.budget)||DEFAULT_BUDGET});
   const firstRound=loadedRounds[0];setSeasonStarted(Boolean(firstRound?.deadline_at&&Date.now()>=new Date(firstRound.deadline_at).getTime()));
   const{data:t}=await s.from("fantasy_user_teams").select("id,name").eq("season",SEASON).maybeSingle();
   if(t){
@@ -90,7 +90,7 @@ export default function FantasyTeamPage(){
   setMsg(`${pool.filter(x=>x.purchasable).length} kjøpbare spillere med låste 2026/27-priser klare`);
  }catch(e:any){setMsg(`Kunne ikke laste lagbygger: ${e.message||e}`)}})()},[]);
 
- const chosen=useMemo(()=>selected.map(id=>players.find(p=>p.id===id)).filter(Boolean)as Player[],[selected,players]),total=chosen.reduce((s,p)=>s+p.price,0),left=BUDGET-total;
+ const chosen=useMemo(()=>selected.map(id=>players.find(p=>p.id===id)).filter(Boolean)as Player[],[selected,players]),total=chosen.reduce((s,p)=>s+p.price,0),left=rules.budget-total;
  const withdrawnSelected=chosen.filter(p=>isWithdrawnEhlTeam(SEASON,p.team));
  const marketPlayers=useMemo(()=>players.filter(p=>p.purchasable),[players]);
  const unavailableSelected=useMemo(()=>chosen.filter(p=>!p.purchasable),[chosen]);
@@ -124,7 +124,7 @@ export default function FantasyTeamPage(){
   if(p.position==="D"&&counts.D>=4){setMsg("Du har allerede 4 backer");return}
   if(p.position==="G"&&counts.G>=2){setMsg("Du har allerede 2 keepere");return}
   if((clubCounts.get(p.team)||0)>=rules.max_players_per_club){setMsg(`Maks ${rules.max_players_per_club} spillere fra ${p.team}`);return}
-  if(total+p.price>BUDGET){setMsg(`Budsjettet overskrides med ${(total+p.price-BUDGET).toFixed(1)}m`);return}
+  if(total+p.price>rules.budget){setMsg(`Budsjettet overskrides med ${(total+p.price-rules.budget).toFixed(1)}m`);return}
   const next=[...selected,p.id];setSelected(next);setLine1(buildLine1(next,players,line1));setMsg(`${p.name} lagt til`);
  }
  function setC(id:string){setCaptain(id);if(viceCaptain===id)setViceCaptain(null)}

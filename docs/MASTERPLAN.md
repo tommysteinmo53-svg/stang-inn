@@ -61,7 +61,7 @@ Stang Inn skal være en mobilvennlig webapp for norsk ishockey med to hovedprodu
 
 **Status: ✅ transfer-/regel-/lagnavnkjernen ferdigstilt / 🔵 sesongvedlikehold**
 
-- MP-04.1–MP-04.8 ✅ Persistente lag, C/VC, klubb-/lagvalidering, lagbygger, transfers, deadline-/snapshotregler, GW-motstandere og obligatorisk lagnavn er implementert og verifisert.
+- MP-04.1–MP-04.8 ✅ Persistente lag, C/VC, klubb-/lagvalidering, lagbygger, transfers, deadline-/snapshotregler, GW-motstandere og obligatorisk lagnavn er implementert og verifisert. Fra runde 26 i 2026/27 gjelder 120m budsjett og tre ordinære bytter for alle, også admin. Bytteboost gir fire bytter. Eventbudsjetter og låste spillerpriser er uendret.
 - 🔵 **UI-kontrakt 2026-08-26:** spillerkort i `Spillermarked` skal bruke samme grunnstruktur og informasjonsrekkefølge som spillerkortene under `Mitt lag` (posisjon, navn, klubb/posisjon, valgt rundes motstander(e) med H/B og pris), mens markedskortet beholder `+` som markedshandling. Implementert på `main` i `f12120e9`.
 
 # MP-05 – Fantasy-runder, deadlines og snapshots

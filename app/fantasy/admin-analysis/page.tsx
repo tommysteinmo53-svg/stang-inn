@@ -17,7 +17,7 @@ type XfpSettings={season_weight:number;form_weight:number;venue_weight:number;op
 type RecKey="buy"|"hold"|"sell"|"captain"|"diff"|"form"|"value"|"ppg"|"costpp";
 type RecCategory={key:RecKey;icon:string;title:string;desc:string;metric:string;rows:RecRow[];allRows:RecRow[]};
 
-const details:Record<string,string>={optimizer:"Beste lag innen 100m · 6F/4D/2G · maks 3 per klubb · senere 3–5 runders optimalisering","transfer-assistant":"UT → INN-forslag · prisforskjell · forventet poenggevinst"};
+const details:Record<string,string>={optimizer:"Beste lag innen sesongbudsjettet · 6F/4D/2G · maks 3 per klubb · senere 3–5 runders optimalisering","transfer-assistant":"UT → INN-forslag · prisforskjell · forventet poenggevinst"};
 const pct=(v:number)=>Math.round(Number(v||0)*100);
 const n=(v:unknown,d=2)=>Number(v||0).toFixed(d).replace(/\.00$/,".0");
 const pos=(p:string)=>p==="C"||p==="W"?"F":p;
